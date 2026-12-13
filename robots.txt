@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wallysmila.github.io/sitemap.xml
