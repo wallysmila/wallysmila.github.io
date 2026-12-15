@@ -164,3 +164,17 @@ img {
   user-select: none;
 }
 .project-card, .brand { -webkit-touch-callout: none; -webkit-user-drag: none; }
+
+/* The frame handles touch and pointer input. The image remains accessible. */
+.image-shield {
+  display:block;position:relative;width:fit-content;max-width:100%;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+  -webkit-user-drag:none;
+}
+.image-shield img{display:block;pointer-events:none}
+.image-shield::after{content:"";position:absolute;inset:0;z-index:1}
+.cover .image-shield,.story-media .image-shield{position:absolute;inset:0;width:100%;height:100%}
+button.image-shield{padding:0;border:0;background:transparent;cursor:zoom-in;border-radius:inherit}
+button.image-shield:focus-visible{outline-offset:-3px}
+.lightbox .image-shield{margin-inline:auto}
+.brand .image-shield{flex:none}
