@@ -6,11 +6,13 @@ document.querySelectorAll('[data-cv-es][data-cv-en]').forEach(link=>{
  link.hreflang=lang;
  link.setAttribute('aria-label',link.textContent.replace('↓','').trim()+' · '+link.previousElementSibling.textContent);
 });
+const footerLanguage=document.getElementById('footer-language');if(footerLanguage)footerLanguage.textContent=lang==='en'?'English':'Español';
 document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));try{localStorage.setItem('portfolio-language',lang)}catch(e){}}document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));let saved='es';try{saved=localStorage.getItem('portfolio-language')||'es'}catch(e){}setLanguage(saved);document.getElementById('footer-language')?.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'es':'en'));document.getElementById('copy-email')?.addEventListener('click',async()=>{const status=document.getElementById('copy-status');try{await navigator.clipboard.writeText('wallysmila@gmail.com');status.textContent=document.documentElement.lang==='en'?'Email copied!':'¡Correo copiado!'}catch(e){status.textContent='wallysmila@gmail.com'}});const dlg=document.querySelector('.lightbox');document.querySelectorAll('.story-media button.image-shield').forEach(button=>{
  button.addEventListener('click',()=>{
   const img=button.querySelector('img'),full=dlg.querySelector('img');
   full.alt=img.alt;
   full.src=img.src;
+  full.draggable=false;
   if(!dlg.open)dlg.showModal();
  });
 });
@@ -45,7 +47,7 @@ document.querySelectorAll('.case-story').forEach(story=>{
   }
   function move(i){
    if(!stops.length)return;
-   track.scrollTo({left:stops[Math.max(0,Math.min(stops.length-1,i))],behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+   track.scrollTo({left:stops[Math.max(0,Math.min(stops.length-1,i))],behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   }
   dots.forEach((dot,i)=>dot.addEventListener('click',()=>move(i)));
   track.addEventListener('scroll',current,{passive:true});
