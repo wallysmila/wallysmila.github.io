@@ -70,7 +70,13 @@
  });
  video.addEventListener('play',()=>{if(!allowed())video.pause()});
  video.addEventListener('canplay',start);
- card.addEventListener('pointerenter',start);
+ card.addEventListener('pointerenter',()=>{
+   if(motion.matches || !allowed())return;
+   prepare();
+   requested=true;
+   retry=0;
+   start();
+ });
  track.addEventListener('scrollend',start);
  document.addEventListener('pointerdown',e=>{if(e.target!==video)start()},{passive:true});
  document.addEventListener('visibilitychange',update);
