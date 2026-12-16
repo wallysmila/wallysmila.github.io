@@ -178,3 +178,13 @@ button.image-shield{padding:0;border:0;background:transparent;cursor:zoom-in;bor
 button.image-shield:focus-visible{outline-offset:-3px}
 .lightbox .image-shield{margin-inline:auto}
 .brand .image-shield{flex:none}
+
+/* Consistent case media and compact language control. */
+.story-media img{object-fit:contain}
+.story-media button.image-shield{margin:0;min-width:0;min-height:0}
+.language{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,44px);gap:2px;padding:3px;align-items:center;justify-content:center;border-radius:999px}
+.language button{display:grid;place-items:center;width:44px;height:36px;min-height:36px;padding:0;line-height:1;border-radius:999px;white-space:nowrap}
+@media(max-width:700px){header nav.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0;margin:0}.navlinks{grid-column:1/-1;order:0}.language button{height:44px;min-height:44px}.story-track{margin-inline:0;padding:0 0 8px;max-width:100%;scroll-padding-inline:0}.story-card{flex-basis:100%;scroll-snap-align:start}.story-dots{flex-wrap:wrap}}
+@media(min-width:701px){.case-story:has(.story-card:nth-child(4)) .story-track{scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.story-card{scroll-snap-align:start}}
+.visual img,.profile-hero img,.cover img,.story-media img,.lightbox img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
+.visual,.profile-hero .image-shield,.story-media,.cover,.lightbox .image-shield{-webkit-touch-callout:none;user-select:none}
